@@ -1,0 +1,37 @@
+REQUIREMENTS DOCUMENT
+Project: User Authentication Service
+Version: 1.0
+
+FUNCTIONAL REQUIREMENTS
+
+FR-01: User Registration
+The system shall allow new users to register using a unique email address and password.
+Password must be at least 8 characters and contain at least one number.
+Upon successful registration, the system shall send a confirmation email.
+
+FR-02: User Login
+The system shall allow registered users to log in using their email and password.
+The system shall return a JWT token upon successful login.
+The system shall lock the account after 5 consecutive failed login attempts.
+
+FR-03: Password Reset
+The system shall allow users to request a password reset via email.
+A reset link shall expire after 30 minutes.
+The system shall invalidate all existing sessions after a successful password reset.
+
+FR-04: User Profile
+The system shall allow authenticated users to view and update their profile information.
+Users shall be able to update: display name, email address, and profile picture.
+Email changes shall require re-verification.
+
+FR-05: Session Management
+The system shall issue JWT tokens with a 1-hour expiry.
+The system shall support token refresh without requiring re-login.
+Users shall be able to log out, which invalidates their current token.
+
+NON-FUNCTIONAL REQUIREMENTS
+
+NFR-01: The login endpoint shall respond within 500ms under normal load.
+NFR-02: Passwords shall be stored using bcrypt hashing with a minimum cost factor of 12.
+NFR-03: All API endpoints shall require HTTPS.
+NFR-04: The system shall log all authentication events for audit purposes.
